@@ -1,5 +1,6 @@
 const $=id=>document.getElementById(id), won=v=>v.toLocaleString('ko-KR')+'원', text=(id,v)=>$(id).textContent=v;
 const labels={pair:'2인분부터',guest:'2인부터',unit:'단품 가격',solo:'혼밥 기록',ask:'최소량 미확인'};
+const mentions=i=>D.origin==='api'&&Number.isInteger(D.counts?.[i])?'AI '+D.counts[i]+'개 모델이 언급':'';
 const source=g=>'https://www.genrank.com/ko-kr/q/'+D.slugs[g], url=(u,t)=>'<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>';
 const cite=g=>url(source(g),'출처: GenRank.com')+' · '+D.date+' 주';
 let group=0, people=1, budget=20000, item=D.groups[0].includes(9)?9:D.groups[0][0], filter=false;
@@ -26,7 +27,7 @@ function render(){
  const {m,list,c,cheap,hint}=pattern();msg('');
  document.querySelectorAll('[data-area],[data-b],[data-n]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.area!==undefined?+el.dataset.area===group:el.dataset.b?+el.dataset.b===budget:+el.dataset.n===people));
  $('item').innerHTML=list.map(x=>'<option value="'+x.id+'">'+x.name+'</option>').join('');$('item').value=String(item);
- text('location',m.area);text('stamp',labels[m.rule]);text('name',m.name);text('food',m.menu);
+ text('location',m.area);text('stamp',labels[m.rule]);text('name',m.name);text('food',m.menu);text('mentions',mentions(m.id)?mentions(m.id)+' · '+D.date+' 주':'');
  text('math',m.rule==='ask'?'표시 가격 '+won(m.price)+' · 첫 주문량 확인 필요':c===null?'2명 방문 기준 '+won(m.price)+' × 2 = '+won(m.price*2):won(m.price)+' × '+(c/m.price)+(m.rule==='pair'?'인분':m.rule==='guest'?'명':'개'));
  text('totalLabel',hint?'2인분 주문액':c===null?'주문 가능 금액':people===2?'두 명 합계':'한 명 예상액');
  text('total',c===null?'확인 필요':won(c));$('total').className=c===null?'small':'';
@@ -45,13 +46,13 @@ function render(){
  text('discovery',people===1?list.length+'개 중 표시 가격이 예산 안인 메뉴는 '+nominal+'개예요. 그중 한 그릇 가격과 혼밥 기록을 함께 확인한 메뉴는 '+cheap.length+'개예요.':list.length+'개 중 두 명의 예상 주문액이 예산에 맞는 메뉴는 '+cheap.length+'개예요.');
  $('bar').innerHTML=stats.map(x=>'<i class="'+x.id+'" style="flex:'+x.count+'"></i>').join('');
  $('legend').innerHTML=stats.map(x=>'<span><i class="'+x.id+'"></i>'+x.label+' '+x.count+'</span>').join('');
- text('basis',(people===1?'기록이 없어도 혼밥이 가능할 수 있어요. ':'')+(D.origin==='public'?(group===0?'제주 맛집 추천 상위 10개에서 가게당 한 메뉴를 비교했어요.':'웨이팅 맛집 추천 중 1·2위의 서울 매장에서 한 메뉴씩 비교했어요.'):'이번 주 응답에서 이름을 확인한 등록 메뉴만 비교했어요.'));
+ text('basis',(people===1?'기록이 없어도 혼밥이 가능할 수 있어요. ':'')+(D.origin==='public'?(group===0?'제주 맛집 추천 상위 10개에서 가게당 한 메뉴를 비교했어요.':'웨이팅 맛집 추천 중 1·2위의 서울 매장에서 한 메뉴씩 비교했어요.'):'등록한 '+(group===0?10:2)+'곳 중 '+D.date+' 주 AI 답변과 이름이 일치한 '+list.length+'곳을 비교했어요.'));
  $('citation').innerHTML=cite(group);
  text('dirTitle',group?'서울 메뉴 비교':'제주 메뉴 비교');text('only',filter?'전체 보기':people===1?'예산 안 혼밥 후보만':'예산 안 후보만');$('only').setAttribute('aria-pressed',filter);
- text('dirNote','메뉴를 누르면 계산서가 바뀌어요. '+(D.origin==='public'?'해당 질문의 순위순이에요.':'언급한 AI 수가 많은 순서예요.'));
+ text('dirNote','메뉴를 누르면 계산서가 바뀌어요. '+(D.origin==='public'?'해당 질문의 순위순이에요.':'AI 모델이 많이 언급한 순서예요. 가격과 주문 조건은 별도로 대조했어요.'));
  $('list').innerHTML=(filter?cheap:list).map(x=>{
   const v=cost(x,people);
-  return '<button data-pick="'+x.id+'" class="entry" aria-pressed="'+(item===x.id)+'"><span><b>'+x.name+'</b><small>'+x.menu+' · '+labels[x.rule]+'</small></span><span><b>'+(v===null?'확인 필요':won(v))+'</b><small>'+(v===null?'표시가 '+won(x.price):people===1&&x.rule==='pair'?'2인분 가격':compare(x,people,budget))+'</small></span></button>'
+  return '<button data-pick="'+x.id+'" class="entry" aria-pressed="'+(item===x.id)+'"><span><b>'+x.name+'</b><small>'+x.menu+' · '+labels[x.rule]+(mentions(x.id)?'</small><small>'+mentions(x.id):'')+'</small></span><span><b>'+(v===null?'확인 필요':won(v))+'</b><small>'+(v===null?'표시가 '+won(x.price):people===1&&x.rule==='pair'?'2인분 가격':compare(x,people,budget))+'</small></span></button>'
  }).join('')||'<p>해당 조건에 맞는 메뉴가 없어요.</p>';
 }
 function pop(title,contents){text('dialogTitle',title);$('panel').innerHTML=contents;$('modal').showModal()}
@@ -74,7 +75,7 @@ document.addEventListener('click',e=>{
  if(a.n){people=+a.n;render()}if(a.b)setBudget(+a.b);
  if(t.id==='browse'){filter=false;render();$('directory').scrollIntoView()}
 });
-text('method',D.origin==='public'?'GenRank.com의 2026년 12월 27일 주 공개 질문 두 개에서 직접 대조한 자료예요. 실시간 API 연동 전 시안이에요.':'주간 API 응답에서 같은 모델이 같은 후보를 여러 번 언급해도 한 번으로 셌어요. 같은 동네를 우선하고, 그다음은 언급 모델 수가 많은 순이에요.');
+text('method',D.origin==='public'?'GenRank.com의 2026년 12월 27일 주 공개 질문 두 개에서 직접 대조한 자료예요. 실시간 API 연동 전 시안이에요.':'GenRank API에서 가져온 주간 집계예요. 한 모델이 같은 식당을 여러 번 언급해도 한 번으로 셌어요. 언급 수는 혼밥 가능 여부를 뜻하지 않아요. 같은 동네를 우선하고, 그다음은 언급 모델 수가 많은 순이에요.');
 $('sources').innerHTML=url(source(0),'제주 맛집 추천')+' · '+url(source(1),'웨이팅 맛집 추천')+' · '+D.date+' 주';
 text('warning',D.notice||(Date.now()>Date.parse(D.date+'T00:00:00+09:00')+7*86400000?'저장된 '+D.date+' 주 자료예요. 방문 전 가격을 확인해 주세요.':''));
 render();

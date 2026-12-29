@@ -13,6 +13,19 @@ hit({area:'1'});assert.equal(get('total').textContent,'74,000원');assert(get('a
 hit({area:'0'});hit({pick:'8'});assert.equal(get('total').textContent,'확인 필요');hit({n:'2'});assert.equal(get('total').textContent,'56,000원');
 get('pin').onclick();assert.equal(saved,'[8]');get('ask').onclick();assert(get('panel').innerHTML.includes('tel:'));get('modal').close();
 }
+if(run("D.origin")==='api'){
+ const d=run('D');
+ assert.equal(d.groups.flat().length,Object.keys(d.counts).length);
+ for(const i of d.groups.flat()){
+   assert(Number.isInteger(d.counts[i])&&d.counts[i]>0&&d.counts[i]<=6);
+   hit({pick:i});assert.equal(get('mentions').textContent,'AI '+d.counts[i]+'개 모델이 언급 · '+d.date+' 주');
+   assert(get('list').innerHTML.includes('AI '+d.counts[i]+'개 모델이 언급'));
+ }
+ if(d.groups[0].includes(9)&&d.groups[0].includes(7)){
+   hit({pick:9});assert.equal(get('total').textContent,'30,000원');assert(get('alt').innerHTML.includes('올래국수'));
+   hit({pick:7});assert.equal(get('total').textContent,'11,000원');
+ }
+}
 let tests=0;
 for(const group of run('D.groups'))for(const i of group)for(const p of [1,2])for(const value of [1,8499,8500,11000,15000,20000,28000,30000,37000,74000,999999]){
  hit({pick:i});hit({n:p});hit({b:value});

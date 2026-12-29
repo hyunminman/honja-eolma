@@ -5,7 +5,7 @@
 <body><header><div class="wrap nav"><a class="brand" href="./" id="home"><svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#ffdc55"/><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.7"><path d="M8 21h28Q33 34 22 34T8 21ZM17 36h10M16 15l-2-4M22 14V8M28 15l2-4"/></g><path d="M18 26v2m8-2v2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>혼자 얼마?</a><div><button id="saved">찜한 메뉴 0</button><a href="#how">검증 기준</a></div></div></header>
 <main class="wrap"><div id="warning" role="status"></div>
 <section class="intro"><div><p class="eyebrow">혼밥 주문서</p><h1>혼자 왔는데,<br class="sm"> 1인분만 되나요?</h1><p>메뉴판 가격에 최소 주문 조건을 적용해 봐요.</p></div>
-<div class="areas" id="areas"><button data-area="0">제주 맛집</button><button data-area="1">서울 두 곳</button></div></section>
+<div class="areas" id="areas"><button data-area="0">제주 맛집</button><button data-area="1">서울 맛집</button></div></section>
 <div class="layout">
 <section class="counter">
 <div class="config"><div><label for="item">어디서 먹을까요?</label><div class="select"><select id="item"></select></div></div>
@@ -14,7 +14,7 @@
 <div id="error" role="status"></div>
 <div class="paper" aria-live="polite">
 <div class="row"><span id="location"></span><b id="stamp"></b></div>
-<h2 id="name"></h2><div id="food"></div>
+<h2 id="name"></h2><div id="mentions"></div><div id="food"></div>
 <div id="math"></div>
 <div class="row total"><b id="totalLabel"></b><b id="total"></b></div>
 <div id="balance"></div><div id="reason"></div>
@@ -30,7 +30,7 @@
 <details><summary>‘2인’과 ‘2인분’이 어떻게 다른가요?</summary><p>2인분은 음식의 양이에요. 한 사람이 두 인분을 주문할 수 있는지는 별도로 확인해야 해요. 2인부터라고 적힌 메뉴는 혼자 주문할 금액을 확정하지 않아요. 두 명이 방문하면 같은 메뉴 한 인분씩, 세트는 한 세트를 가정해요. 추가 음식과 음료 등은 포함하지 않아요.</p></details>
 <details><summary>가격과 추천 목록은 어디서 왔나요?</summary><p id="method"></p><p>매장당 한 메뉴만 골라서 비교해요. 추천에 지점이 없으면 비교용 지점을 따로 정했어요. 같은 상호의 다른 지점에 적용할 수 없어요. 순위는 AI 답변의 노출 정도로, 음식의 맛이나 매출 순위와는 달라요. 추천 목록만 바뀌어도 가격과 최소 주문 조건은 수동으로 다시 확인해야 해요.</p><div id="sources"></div></details>
 </section>
-<footer>혼자 얼마? · 가격 대조 시안 &nbsp; | &nbsp; 출처: GenRank.com</footer></main>
+<footer>혼자 얼마? · 혼밥 주문서 &nbsp; | &nbsp; 출처: GenRank.com</footer></main>
 <dialog id="modal"><form method="dialog"><button aria-label="닫기">닫기</button></form><h2 id="dialogTitle"></h2><div id="panel"></div></dialog>
 <script>const D=@@DATA@@;
 @@SCRIPT@@</script></body></html>
