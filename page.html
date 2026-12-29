@@ -4,12 +4,12 @@
 <style>@@STYLE@@</style></head>
 <body><header><div class="wrap nav"><a class="brand" href="./" id="home"><svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#ffdc55"/><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.7"><path d="M8 21h28Q33 34 22 34T8 21ZM17 36h10M16 15l-2-4M22 14V8M28 15l2-4"/></g><path d="M18 26v2m8-2v2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>혼자 얼마?</a><div><button id="saved">찜한 메뉴 0</button><a href="#how">검증 기준</a></div></div></header>
 <main class="wrap"><div id="warning" role="status"></div>
-<section class="intro"><div><p class="eyebrow">혼밥 주문서</p><h1>혼자 왔는데,<br class="sm"> 1인분만 되나요?</h1><p>메뉴판 가격에 최소 주문 조건을 적용해 봐요.</p></div>
+<section class="intro"><div><p class="eyebrow">혼밥하러 출발하기 전</p><h1>혼자 가도 예산 안에 먹을까?</h1><p>식당과 예산을 고르면 주문 조건을 반영해 금액을 계산하고, 예산에 맞는 다른 메뉴도 찾아드려요.</p></div>
 <div class="areas" id="areas"><button data-area="0">제주 맛집</button><button data-area="1">서울 맛집</button></div></section>
 <div class="layout">
 <section class="counter">
-<div class="config"><div><label for="item">어디서 먹을까요?</label><div class="select"><select id="item"></select></div></div>
-<div><label for="money">한 사람 예산</label><div class="input"><input id="money" type="text" value="20,000" inputmode="numeric" maxlength="8" autocomplete="off"> 원</div></div></div>
+<div class="config"><div><label for="item">가려는 식당</label><div class="select"><select id="item"></select></div></div>
+<div><label for="money">1인 예산</label><div class="input"><input id="money" type="text" value="20,000" inputmode="numeric" maxlength="8" autocomplete="off"> 원</div></div></div>
 <div class="strip"><div id="guests" aria-label="방문 인원"><button data-n="1">혼자</button><button data-n="2">둘이</button></div><div class="preset"><button data-b="15000">1.5만</button><button data-b="20000">2만</button><button data-b="40000">4만</button></div></div>
 <div id="error" role="status"></div>
 <div class="paper" aria-live="polite">
@@ -17,7 +17,7 @@
 <h2 id="name"></h2><div id="mentions"></div><div id="food"></div>
 <div id="math"></div>
 <div class="row total"><b id="totalLabel"></b><b id="total"></b></div>
-<div id="balance"></div><div id="reason"></div>
+<div id="balance"></div><div id="reason"></div><button id="quick" hidden></button>
 <div class="links"><a id="proof" target="_blank" rel="noopener"></a><button id="pin">찜하기</button></div>
 </div>
 <div class="tools"><button id="ask">전화로 물어보기</button><button id="share">주문서 복사</button></div><div id="msg" role="status"></div>

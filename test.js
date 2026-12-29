@@ -7,7 +7,7 @@ let press,saved;const ctx=vm.createContext({document:{getElementById:get,querySe
 const run=s=>vm.runInContext(s,ctx);run(code);
 const hit=dataset=>press({target:{closest:()=>({dataset})}});
 if(run("D.origin")==='public'){
-assert.match(get('discovery').textContent,/7개.*2개/);assert.equal(get('total').textContent,'30,000원');assert.equal(get('balance').textContent,'예산 대비 10,000원 초과');assert(get('alt').innerHTML.includes('올래국수'));
+assert.match(get('discovery').textContent,/7곳.*2곳/);assert.equal(get('total').textContent,'30,000원');assert.equal(get('balance').textContent,'예산 대비 10,000원 초과');assert(get('alt').innerHTML.includes('올래국수'));
 hit({n:'2'});assert(get('balance').textContent.includes('15,000원'));hit({n:'1'});
 hit({area:'1'});assert.equal(get('total').textContent,'74,000원');assert(get('alt').innerHTML.includes('우래옥'));
 hit({area:'0'});hit({pick:'8'});assert.equal(get('total').textContent,'확인 필요');hit({n:'2'});assert.equal(get('total').textContent,'56,000원');
@@ -22,8 +22,8 @@ if(run("D.origin")==='api'){
    assert(get('list').innerHTML.includes('AI '+d.counts[i]+'개 모델이 언급'));
  }
  if(d.groups[0].includes(9)&&d.groups[0].includes(7)){
-   hit({pick:9});assert.equal(get('total').textContent,'30,000원');assert(get('alt').innerHTML.includes('올래국수'));
-   hit({pick:7});assert.equal(get('total').textContent,'11,000원');
+   hit({pick:9});assert.equal(get('total').textContent,'30,000원');assert(get('alt').innerHTML.includes('올래국수'));assert(!get('quick').hidden&&get('quick').textContent.includes('11,000원'));
+   hit({pick:7});assert.equal(get('total').textContent,'11,000원');assert(get('quick').hidden);
  }
 }
 let tests=0;
