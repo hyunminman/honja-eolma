@@ -1,0 +1,188 @@
+[
+ {
+  "id": 0,
+  "name": "우진해장국",
+  "area": "제주시 서사로",
+  "menu": "고사리육개장",
+  "price": 11000,
+  "rule": "unit",
+  "note": "일인분 가격이 소개돼요. 혼자 입장할 수 있는지는 매장에 확인하세요.",
+  "phone": "064-757-3393",
+  "source": "KFoodGuide",
+  "url": "https://kfoodguide.com/ujin-haejangguk-jeju/",
+  "aliases": [
+   "우진해장국"
+  ]
+ },
+ {
+  "id": 1,
+  "name": "명진전복",
+  "area": "제주시 구좌읍",
+  "menu": "전복돌솥밥",
+  "price": 16000,
+  "rule": "unit",
+  "note": "한 사람에 한 솥으로 안내돼요. 혼자 방문할 때의 좌석 조건은 확인하세요.",
+  "phone": "064-782-9944",
+  "source": "Only Korea",
+  "url": "https://onlykorea.me/%EC%A0%9C%EC%A3%BC-%EC%A0%84%EB%B3%B5%EB%8F%8C%EC%86%A5%EB%B0%A5-%EB%A7%9B%EC%A7%91-%EB%AA%85%EC%A7%84%EC%A0%84%EB%B3%B5/",
+  "aliases": [
+   "명진전복"
+  ]
+ },
+ {
+  "id": 2,
+  "name": "자매국수 본점",
+  "area": "제주시",
+  "menu": "고기국수",
+  "price": 10000,
+  "rule": "unit",
+  "note": "성인 한 명당 메뉴 하나 기준이에요. 혼자 입장할 수 있는지는 별도 확인이 필요해요.",
+  "phone": "064-746-2222",
+  "source": "Only Korea",
+  "url": "https://onlykorea.me/%EC%A0%9C%EC%A3%BC-%EA%B3%A0%EA%B8%B0%EA%B5%AD%EC%88%98-%EB%A7%9B%EC%A7%91-%EC%9E%90%EB%A7%A4%EA%B5%AD%EC%88%98-%EB%B3%B8%EC%A0%90/",
+  "aliases": [
+   "자매국수",
+   "자매국수 본점"
+  ]
+ },
+ {
+  "id": 3,
+  "name": "동진식당",
+  "area": "제주시 일도1동",
+  "menu": "고기국수",
+  "price": 8500,
+  "rule": "solo",
+  "note": "다이닝코드에 혼밥 표시와 고기국수 단품 가격이 있어요. 현장 상황은 바뀔 수 있어요.",
+  "phone": "0507-1431-0427",
+  "source": "다이닝코드",
+  "url": "https://www.diningcode.com/profile.php?rid=ySEeG1aeqplU",
+  "aliases": [
+   "동진식당"
+  ]
+ },
+ {
+  "id": 4,
+  "name": "제주탐몽",
+  "area": "서귀포시 법환동",
+  "menu": "제주 흑오겹 200g",
+  "price": 21000,
+  "rule": "ask",
+  "note": "200g 가격은 있지만 첫 주문이 몇 인분부터인지는 확인되지 않았어요.",
+  "phone": "0507-1405-9956",
+  "source": "다이닝코드",
+  "url": "https://www.diningcode.com/profile.php?rid=wva4UQcHZVcr",
+  "aliases": [
+   "제주탐몽"
+  ]
+ },
+ {
+  "id": 5,
+  "name": "팔미돈가흑돼지 성산점",
+  "area": "서귀포시 성산읍",
+  "menu": "흑돼지 목살·오겹·특수부위 900g",
+  "price": 99000,
+  "rule": "ask",
+  "note": "900g 한 세트 가격이에요. 더 작은 주문 단위와 혼자 방문할 때의 조건은 확인이 필요해요.",
+  "phone": "064-784-4244",
+  "source": "함께할개",
+  "url": "https://hamgae.com/place/65771/%ED%8C%94%EB%AF%B8%EB%8F%88%EA%B0%80%ED%9D%91%EB%8F%BC%EC%A7%80-%EC%84%B1%EC%82%B0%EC%A0%90/",
+  "aliases": [
+   "팔미돈가흑돼지 성산점"
+  ]
+ },
+ {
+  "id": 6,
+  "name": "은희네해장국 본점",
+  "area": "제주시 일도2동",
+  "menu": "소고기해장국",
+  "price": 11000,
+  "rule": "unit",
+  "note": "단품 가격만 확인했어요. 혼자 방문할 때의 좌석 조건은 확인하세요.",
+  "phone": "064-726-5622",
+  "source": "테이블링",
+  "url": "https://www.tabling.co.kr/place/677cc89a66de5f0698773cd1",
+  "aliases": [
+   "은희네해장국 본점"
+  ]
+ },
+ {
+  "id": 7,
+  "name": "올래국수 본점",
+  "area": "제주시 연동",
+  "menu": "고기국수",
+  "price": 11000,
+  "rule": "solo",
+  "note": "혼밥 후기가 있고 고기국수를 한 그릇씩 팔아요. 영업시간과 대기 상황은 별도로 확인하세요.",
+  "phone": "064-742-7355",
+  "source": "제주 맛집노트",
+  "url": "https://jeju.matjipnote.com/jejusi/ollae-guksu/",
+  "aliases": [
+   "올래국수 본점(연동)",
+   "올래국수 본점"
+  ]
+ },
+ {
+  "id": 8,
+  "name": "고집돌우럭 제주공항점",
+  "area": "제주시 건입동",
+  "menu": "런치 세트",
+  "price": 28000,
+  "rule": "guest",
+  "note": "제주공항점 점심에 2인부터 주문으로 안내돼요. 혼자서 두 인분을 주문할 수 있는지는 확인하세요.",
+  "phone": "0507-1436-1008",
+  "source": "제주 맛집노트",
+  "url": "https://jeju.matjipnote.com/jejusi/gojip-dolureok-gonghang/",
+  "aliases": [
+   "고집돌우럭",
+   "고집돌우럭 제주공항점"
+  ]
+ },
+ {
+  "id": 9,
+  "name": "성심조림 제주공항점",
+  "area": "제주시 연동",
+  "menu": "제주마농 갈치조림",
+  "price": 15000,
+  "rule": "pair",
+  "note": "조림은 두 인분부터예요. 공기밥은 별도예요. 매장에서는 혼자라면 방문 전에 전화로 문의하라고 안내해요.",
+  "phone": "0507-1425-1192",
+  "source": "성심조림 공식 안내",
+  "url": "https://seongsim-jorim.com/insights/jeju-airport/",
+  "aliases": [
+   "성심조림",
+   "성심조림 제주공항점"
+  ]
+ },
+ {
+  "id": 10,
+  "name": "몽탄",
+  "area": "서울 용산구",
+  "menu": "우대갈비",
+  "price": 37000,
+  "rule": "pair",
+  "note": "우대갈비는 두 인분부터 주문해요. 혼자 앉을 수 있는지와 다른 메뉴의 주문 조건은 별개예요.",
+  "phone": "02-794-8592",
+  "source": "캐치테이블",
+  "url": "https://app.catchtable.co.kr/ct/shop/mongtan",
+  "aliases": [
+   "몽탄",
+   "몽탄 삼각지"
+  ]
+ },
+ {
+  "id": 11,
+  "name": "우래옥 본점",
+  "area": "서울 중구",
+  "menu": "평양냉면",
+  "price": 18000,
+  "rule": "solo",
+  "note": "뽈레에 혼밥 표시와 평양냉면 가격이 올라와 있어요. 현장 상황은 달라질 수 있어요.",
+  "phone": "02-2265-0151",
+  "source": "뽈레",
+  "url": "https://polle.com/place/41ciFA/%EC%9A%B0%EB%9E%98%EC%98%A5",
+  "aliases": [
+   "우래옥",
+   "우래옥 본점"
+  ]
+ }
+]

@@ -1,0 +1,46 @@
+name: Verify dining recommendations
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/check.yml', 'build.py', 'menus.json']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify local menu data and offline mode
+        run: |
+          python3 verify.py
+          python3 build.py
+          node test.js
+      - name: Fetch both GenRank results
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, build, json
+          key=os.environ.get('GENRANK_API_KEY','').strip()
+          if not key: raise SystemExit('GENRANK_API_KEY missing')
+          if not key.isascii() or any(c.isspace() for c in key): raise SystemExit('Check key format')
+          previous=build.valid(json.loads((build.saved if build.saved.exists() else build.ref).read_text()))
+          data,msg=build.refresh(previous,key,True)
+          if msg: raise SystemExit(msg)
+          build.saved.write_text(json.dumps(data))
+          print('API validation passed')
+          PY
+      - name: Check app with verified weekly counts
+        run: |
+          python3 build.py
+          node test.js
+          python3 - <<'PY'
+          import build,json
+          d=build.valid(json.loads(build.saved.read_text()))
+          assert d['origin']=='api'
+          print('Verified menu counts',json.dumps(d,separators=(',',':')))
+          PY
